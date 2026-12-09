@@ -1,0 +1,21 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+ehthumbs.db
+*.log
+.idea/
+.vscode/
+*.swp
+
+# Node / build tooling (this is a plain static site — no build step)
+node_modules/
+dist/
+.cache/
+.env
+.env.*
+
+# Local backups & archives (keep large backups out of the deploy)
+*.zip
+_backup/
+_extract/
+backup/
