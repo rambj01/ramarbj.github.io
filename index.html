@@ -1561,6 +1561,50 @@
 	<script type="text/javascript"
 		src="assets/js_composer/assets/lib/bower/isotope/dist/isotope.pkgd.minbdeb.js?ver=6.7.0"
 		id="isotope-js"></script>
+	<script type="text/javascript">
+		(function ($) {
+			if (!$ || typeof $.fn.isotope === 'function') return;
+			if (window.Isotope && typeof $.bridget === 'function') {
+				$.bridget('isotope', window.Isotope);
+				return;
+			}
+			$.fn.isotope = function (options) {
+				return this.each(function () {
+					var $container = $(this);
+					var state = $container.data('isotope');
+					if (!state || typeof state !== 'object') {
+						state = { itemSelector: '.portfolio-item', filter: '*' };
+					}
+					if (options && typeof options === 'object') {
+						if (options.itemSelector) state.itemSelector = options.itemSelector;
+						if (typeof options.filter === 'string') state.filter = options.filter;
+					}
+					$container.data('isotope', state);
+					if (typeof window.Isotope === 'function') {
+						if (!state.instance) {
+							state.instance = new window.Isotope(this, {
+								itemSelector: state.itemSelector,
+								layoutMode: (options && options.layoutMode) || 'fitRows'
+							});
+						}
+						if (options && typeof options === 'object') {
+							state.instance.arrange(options);
+						} else if (options === 'layout') {
+							state.instance.layout();
+						}
+						return;
+					}
+					var $items = $container.children(state.itemSelector);
+					if (!state.filter || state.filter === '*') {
+						$items.show();
+					} else {
+						$items.not(state.filter).hide();
+						$items.filter(state.filter).show();
+					}
+				});
+			};
+		})(window.jQuery);
+	</script>
 	<script type="text/javascript" src="assets/libs/js/hoverIntent.min3e5a.js?ver=1.10.2" id="hoverIntent-js"></script>
 	<script type="text/javascript" src="assets/magicbook/js/plugins.min.js"
 		id="magicbook-plugins-js"></script>
@@ -1843,6 +1887,11 @@
 			width: calc(100% + 12px) !important;
 			margin: 0 -6px 32px !important;
 			display: block !important;
+		}
+		.portfolio-container::after {
+			content: "";
+			display: table;
+			clear: both;
 		}
 		.portfolio-container .portfolio-item {
 			width: 50% !important;
@@ -2716,8 +2765,10 @@
 			}
 
 			$('.portfolio-filters li').on('click', function () {
-				var selector = $(this).attr('data-filter');
-				var $spread = $(this).closest('.bb-item');
+				var $tab = $(this);
+				var selector = $tab.attr('data-filter');
+				$tab.addClass('active').siblings().removeClass('active');
+				var $spread = $tab.closest('.bb-item');
 				$spread.find('.portfolio-container').each(function () {
 					var $grid = $(this);
 					if (!$grid.data('isotope')) {
