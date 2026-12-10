@@ -2544,6 +2544,19 @@
 			.services-grid {
 				grid-template-columns: 1fr;
 			}
+			.bb-item[data-slug="about"] .bb-custom-side:first-child {
+				display: none !important;
+			}
+			.bb-item[data-slug="about"] .bb-custom-side:last-child {
+				width: 100% !important;
+				float: none !important;
+			}
+			.bb-item[data-slug="about"] .bb-custom-side:last-child::before {
+				display: none;
+			}
+			.bb-item[data-slug="about"] .services-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
 			.portfolio-container .portfolio-item {
 				height: 155px !important;
 			}
@@ -2605,14 +2618,10 @@
 				padding-top: 48px !important;
 			}
 			.bb-item[data-slug="about"] .bb-custom-side:first-child {
-				height: 100vh !important;
-				height: 100dvh !important;
-				min-height: 480px;
+				display: none !important;
 			}
-			.bb-item[data-slug="about"] .bb-custom-side:first-child > .content-wrapper,
-			.bb-item[data-slug="about"] .bb-custom-side:first-child > .content-wrapper > .container {
-				padding: 0 !important;
-				height: 100% !important;
+			.bb-item[data-slug="about"] .bb-custom-side:last-child > .content-wrapper > .container {
+				padding-top: 48px !important;
 			}
 			.wpb_gmaps_widget {
 				margin: 0 !important;
@@ -2667,8 +2676,8 @@
 			.bb-custom-side:first-child > .content-wrapper > .container {
 				padding-top: 46px !important;
 			}
-			.bb-item[data-slug="about"] .bb-custom-side:first-child > .content-wrapper > .container {
-				padding: 0 !important;
+			.bb-item[data-slug="about"] .bb-custom-side:last-child > .content-wrapper > .container {
+				padding-top: 46px !important;
 			}
 			.portfolio-container {
 				width: 100% !important;
